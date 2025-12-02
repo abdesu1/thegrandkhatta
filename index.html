@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Khatta</title>
+</head>
+<body>
+    <h1>The Grand Khatta</h1>
+    <h4>By Abdullah Khan</h4>
+    <hr>
+    <p><b>Add Money Pending</b></p>
+    <label for="owedto">Owed To:</label>
+<select id="owedto">
+  <option value="Abdullah">Abdullah</option>
+  <option value="Malik">Malik</option>
+  <option value="Ramish">Ramish</option>
+  <option value="Danyal">Danyal</option>
+  <option value="Ahmad">Ahmad</option>
+  <option value="Affaan">Affaan</option>
+  <option value="Ejaaz">Ejaaz</option>
+  <option value="Haziq">Haziq</option>
+
+</select>
+
+<label for="owedby">Owed By:</label>
+<select id="owedby">
+  <option value="Abdullah">Abdullah</option>
+  <option value="Malik">Malik</option>
+  <option value="Ramish">Ramish</option>
+  <option value="Danyal">Danyal</option>
+  <option value="Ahmad">Ahmad</option>
+  <option value="Affaan">Affaan</option>
+  <option value="Ejaaz">Ejaaz</option>
+  <option value="Haziq">Haziq</option>
+
+</select>
+
+<label for="amount">Amount</label>
+<input type="text" id="amount" placeholder="Type here">
+<label for="info">Description</label>
+<input type="text" id="info" placeholder="Type here">
+<button onclick="updateAdd()">Update</button>
+
+<br><br>
+<p><b>Add Money Paid</b></p>
+
+<label for="payedto">Payed To:</label>
+<select id="payedto">
+  <option value="Abdullah">Abdullah</option>
+  <option value="Malik">Malik</option>
+  <option value="Ramish">Ramish</option>
+  <option value="Danyal">Danyal</option>
+  <option value="Ahmad">Ahmad</option>
+  <option value="Affaan">Affaan</option>
+  <option value="Ejaaz">Ejaaz</option>
+  <option value="Haziq">Haziq</option>
+
+</select>
+
+<label for="payedby">Payed By:</label>
+<select id="payedby">
+  <option value="Abdullah">Abdullah</option>
+  <option value="Malik">Malik</option>
+  <option value="Ramish">Ramish</option>
+  <option value="Danyal">Danyal</option>
+  <option value="Ahmad">Ahmad</option>
+  <option value="Affaan">Affaan</option>
+  <option value="Ejaaz">Ejaaz</option>
+  <option value="Haziq">Haziq</option>
+
+</select>
+
+<label for="amount2">Amount</label>
+<input type="text" id="amount2" placeholder="Type here">
+
+<label for="info2">Description</label>
+<input type="text" id="info2" placeholder="Type here">
+<button onclick="updatePayed()">Update</button>
+
+<hr>
+<div id="tablesContainer"></div>
+<hr>
+<p><b>Logs</b></p>
+<div id="logContainer"></div>
+    <script>
+        mainArray = [[0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0]]
+        columnNames = ["Abdullah", "Malik", "Ramish", "Danyal", "Ahmad", "Affaan", "Ejaaz", "Haziq"]
+
+
+// Container to hold tables
+const container = document.getElementById('tablesContainer');
+
+function updateTable(){
+    container.innerHTML = '';
+    mainArray.forEach((arr, tableIndex) => {
+    // Optional: title for each table
+    const title = document.createElement('div');
+    title.className = 'table-title';
+    title.innerHTML = `<span style="background-color: black; color: white;"><b>${columnNames[tableIndex]}</b></span>`;
+    container.appendChild(title);
+
+    const table = document.createElement('table');
+
+    // Header row using columnNames
+    const headerRow = document.createElement('tr');
+    columnNames.forEach(name => {
+        const th = document.createElement('th');
+        th.textContent = name;
+        headerRow.appendChild(th);
+    });
+    table.appendChild(headerRow);
+    const totalHeader = document.createElement('th');
+    totalHeader.textContent = 'Total';
+    headerRow.appendChild(totalHeader);
+    table.appendChild(headerRow);
+
+    // Table row with data from inner array
+    const dataRow = document.createElement('tr');
+    let sum = 0;
+    arr.forEach(value => {
+        sum+=value;
+        const td = document.createElement('td');
+        td.textContent = value;
+        dataRow.appendChild(td);
+    });
+    const totalTd = document.createElement('td');
+    totalTd.textContent = sum;
+    dataRow.appendChild(totalTd);
+
+    table.appendChild(dataRow);
+    container.appendChild(table);
+});
+
+}
+
+updateTable();
+
+
+
+function updateAdd(){
+    var giv = document.getElementById("owedby").value;
+    var rec = document.getElementById("owedto").value;
+    var am = document.getElementById("amount").value;
+    var des = document.getElementById("info").value;
+
+    const today = new Date();
+const year = today.getFullYear();
+const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+const day = String(today.getDate()).padStart(2, '0');
+
+const formattedDate = `${year}-${month}-${day}`;
+
+
+    const container = document.getElementById('logContainer');
+
+    const p = document.createElement('p');
+        // Set its text content
+        p.textContent = formattedDate + " " + giv + " owes " + rec + " Rs." + am +  " Description: " + des;
+        // Append it to the container
+        container.appendChild(p);
+    // Add click event listener
+
+    for(var i = 0; i < columnNames.length; i++){
+        if(columnNames[i] == rec){
+            for(var j = 0; j < 8; j++){
+                if(columnNames[j] == giv){
+                    mainArray[i][j] += parseInt(am);
+                    console.log(mainArray[i][j]);
+                    updateTable();
+                }
+            }
+        }
+    }
+
+    
+
+    
+
+}
+
+function updatePayed(){
+    var giv = document.getElementById("payedby").value;
+    var rec = document.getElementById("payedto").value;
+    var am = document.getElementById("amount2").value;
+    var des = document.getElementById("info2").value;
+
+    const today = new Date();
+const year = today.getFullYear();
+const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+const day = String(today.getDate()).padStart(2, '0');
+
+const formattedDate = `${year}-${month}-${day}`;
+
+
+    const container = document.getElementById('logContainer');
+
+    const p = document.createElement('p');
+        // Set its text content
+        p.textContent = formattedDate + " " + giv + " gave " + rec + " Rs." + am +  " Description: " + des;
+        // Append it to the container
+        container.appendChild(p);
+    // Add click event listener
+
+    for(var i = 0; i < columnNames.length; i++){
+        if(columnNames[i] == rec){
+            for(var j = 0; j < 8; j++){
+                if(columnNames[j] == giv){
+                    mainArray[i][j] -= parseInt(am);
+                    console.log(mainArray[i][j]);
+                    updateTable();
+                }
+            }
+        }
+    }
+
+    
+
+    
+
+}
+    </script>
+</body>
+</html>
